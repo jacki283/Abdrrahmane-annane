@@ -1,0 +1,269 @@
+/* public/style.css */
+/* Styles CSS pour le portfolio en noir et blanc */
+
+:root {
+    --primary-color: #000; /* Noir */
+    --secondary-color: #fff; /* Blanc */
+    --text-color: #333; /* Gris foncé pour le texte */
+    --light-gray: #f5f5f5; /* Gris très clair pour les fonds de section */
+    --border-color: #ddd; /* Couleur de bordure */
+    --accent-color: #666; /* Gris moyen pour les accents */
+}
+
+body {
+    font-family: 'Inter', sans-serif; /* Utilisation de la police Inter */
+    margin: 0;
+    padding: 0;
+    background-color: var(--secondary-color); /* Fond blanc */
+    color: var(--text-color); /* Texte gris foncé */
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* S'assure que le pied de page est en bas */
+}
+
+/* Styles de l'en-tête */
+header {
+    background-color: var(--primary-color); /* Fond noir */
+    color: var(--secondary-color); /* Texte blanc */
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne sur petits écrans */
+}
+
+.logo {
+    font-weight: 700; /* Gras */
+    font-size: 1.8rem;
+    color: var(--secondary-color);
+    padding: 10px 0; /* Ajout de padding pour le toucher */
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap; /* Permet aux éléments de passer à la ligne */
+}
+
+nav ul li {
+    margin-left: 25px;
+}
+
+nav ul li a {
+    color: var(--secondary-color);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.3s ease;
+    padding: 10px 0; /* Ajout de padding pour le toucher */
+    display: block; /* Pour que le padding s'applique bien */
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+    color: var(--accent-color); /* Gris clair au survol */
+}
+
+/* Styles des sections générales */
+main {
+    flex-grow: 1; /* Permet au contenu principal de prendre l'espace disponible */
+}
+
+.section-content {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 40px 20px;
+    background-color: var(--light-gray); /* Fond gris très clair pour les sections */
+    border-radius: 12px; /* Coins arrondis */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.section-content:nth-of-type(even) {
+    background-color: var(--secondary-color); /* Alternance de couleur de fond pour la lisibilité */
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary-color); /* Titres noirs */
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--border-color); /* Ligne sous les titres */
+    padding-bottom: 15px;
+}
+
+p, li {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+ul li {
+    margin-bottom: 10px;
+    padding-left: 25px;
+    position: relative;
+}
+
+ul li::before {
+    content: '•'; /* Puce stylisée */
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* Section Héro (première section) */
+.hero-section {
+    background-color: var(--primary-color); /* Fond noir */
+    color: var(--secondary-color); /* Texte blanc */
+    text-align: center;
+    padding: 100px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh; /* Hauteur minimale pour la section héro */
+    border-bottom-left-radius: 20px; /* Coins arrondis en bas */
+    border-bottom-right-radius: 20px;
+}
+
+.hero-content h1 {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: var(--secondary-color); /* Titre blanc */
+}
+
+.hero-content p {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    color: var(--light-gray); /* Texte gris clair */
+}
+
+.button {
+    display: inline-block;
+    background-color: var(--secondary-color); /* Bouton blanc */
+    color: var(--primary-color); /* Texte noir */
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 8px; /* Coins arrondis */
+    font-weight: 700;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button:hover,
+.button:focus {
+    background-color: var(--accent-color); /* Gris au survol */
+    color: var(--secondary-color); /* Texte blanc au survol */
+    transform: translateY(-3px); /* Effet de léger soulèvement */
+}
+
+/* Styles spécifiques aux projets */
+.project-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.project-item {
+    background-color: var(--secondary-color); /* Fond blanc pour les items de projet */
+    padding: 25px;
+    border-radius: 10px; /* Coins arrondis */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-item:hover {
+    transform: translateY(-5px); /* Léger soulèvement au survol */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.project-item h3 {
+    color: var(--primary-color); /* Titres de projet noirs */
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+.project-item p {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+/* Pied de page */
+footer {
+    background-color: var(--primary-color); /* Fond noir */
+    color: var(--secondary-color); /* Texte blanc */
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    border-top-left-radius: 20px; /* Coins arrondis en haut */
+    border-top-right-radius: 20px;
+}
+
+/* Media Queries pour la responsivité */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul {
+        margin-top: 20px;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    nav ul li {
+        margin: 10px 0;
+    }
+
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+
+    .hero-content p {
+        font-size: 1.2rem;
+    }
+
+    h2 {
+        font-size: 1.8rem;
+    }
+
+    .section-content {
+        margin: 20px auto;
+        padding: 25px 15px;
+    }
+
+    .project-list {
+        grid-template-columns: 1fr; /* Une seule colonne sur mobile */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-content p {
+        font-size: 1rem;
+    }
+
+    .button {
+        padding: 12px 25px;
+        font-size: 0.9rem;
+    }
+}
